@@ -45,8 +45,11 @@ BarWidget {
     if ("hostWidget" in target) target.hostWidget = root
   }
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // One icon slot along the bar and the bar's full thickness across it,
+  // whichever way the bar runs. The glyph is an icon with no label, so a
+  // left or right bar needs no narrower form.
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   onBarChanged: injectPanel()
   onSettingsChanged: injectPanel()

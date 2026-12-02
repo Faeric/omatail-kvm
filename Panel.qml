@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // The Omatail KVM panel: choose the other machine and the screen edge it sits on,
@@ -26,7 +27,7 @@ Panel {
   property var hostWidget: null
   readonly property var barIdentity: hostWidget || root
 
-  Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
+  Commons.Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
 
   readonly property int refreshIntervalSec: {
     var value = Number(setting("refreshIntervalSec", 30))
@@ -113,12 +114,14 @@ Panel {
 
   // ---- Look ---------------------------------------------------------------
 
-  // Guarded so the panel renders before the bar is injected.
-  readonly property color contentForeground: bar ? bar.foreground : Color.foreground
+  // Guarded so the panel renders before the bar is injected. The palette is
+  // reached through the Commons namespace: Qt 6.12 has a Color type of its
+  // own in QtQuick, which a bare `Color` would resolve to.
+  readonly property color contentForeground: bar ? bar.foreground : Commons.Color.foreground
   readonly property string contentFontFamily: bar ? bar.fontFamily : Style.font.family
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property color dim: Qt.darker(contentForeground, 1.4)
-  readonly property color okColor: Style.selectedStateColor(contentForeground, Color.accent)
+  readonly property color okColor: Style.selectedStateColor(contentForeground, Commons.Color.accent)
 
   // Nerd Font (Material Design) glyphs.
   readonly property string iconScreens: String.fromCodePoint(0xF037A)
